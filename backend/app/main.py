@@ -6,6 +6,7 @@ import os
 import psycopg
 from psycopg.rows import dict_row
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from ai.health_score import load_sensor_data, calculate_component_health
 
 
@@ -18,6 +19,15 @@ app = FastAPI(
     title="SENTINEL TWIN API",
     description="AI-powered synthetic equipment reliability and digital twin prototype.",
     version="0.2.0",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://sentinel-twin-frontend.onrender.com"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
