@@ -1,0 +1,39 @@
+# Environment variables
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+.vscode/
+
+# Logs
+*.log
+
+# Build and test artifacts
+dist/
+build/
+coverage/
+*.egg-info/
+
+# Secrets and local databases
+*.sqlite
+*.db
+!.env.example
+
+# Blender backup files
+*.blend1
+
+# Temporary scripts
+tempCodeRunnerFile.py
+models/*.joblib
