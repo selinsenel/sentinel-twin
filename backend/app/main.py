@@ -41,6 +41,7 @@ def health_check():
         }
 
     except psycopg.Error as exc:
+        print(f"DATABASE ERROR: {type(exc).__name__}: {exc}", flush=True)
         raise HTTPException(
             status_code=503,
             detail="Database connection unavailable.",
