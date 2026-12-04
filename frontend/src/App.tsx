@@ -10,7 +10,7 @@ import {
 import './App.css'
 import * as THREE from 'three'
 import type { ThreeEvent } from '@react-three/fiber'
-
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? ''
 function Loading() {
   return null
 }
@@ -216,7 +216,7 @@ function App() {
 ) => {
   try {
     const response = await fetch(
-      `/api/v1/alarms/${anomalyId}?status=${status}`,
+      `${API_BASE_URL}/api/v1/alarms/${anomalyId}?status=${status}`,
       { method: 'PATCH' }
     )
 
@@ -241,7 +241,7 @@ function App() {
 
    useEffect(() => {
     const fetchHealthScores = () => {
-      fetch('/api/v1/health-scores')
+      fetch(`${API_BASE_URL}/api/v1/health-scores`)
         .then(response => {
           if (!response.ok) {
             throw new Error('API bağlantı hatası')
@@ -265,7 +265,7 @@ function App() {
   }, [])
     useEffect(() => {
     const fetchAnomalyHistory = () => {
-      fetch('/api/v1/alarms')
+      fetch(`${API_BASE_URL}/api/v1/alarms`)
         .then(response => {
           if (!response.ok) {
             throw new Error('Anomaly history API error')

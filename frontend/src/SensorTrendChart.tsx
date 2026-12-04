@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? ''
 type SensorReading = {
   component_id: string
   sensor_type: string
@@ -56,7 +56,7 @@ function SensorTrendChart({
         })
 
         const response = await fetch(
-          `/api/v1/sensor-history?${params.toString()}`,
+          `${API_BASE_URL}/api/v1/sensor-history?${params.toString()}`,
           { signal: controller.signal },
         )
 
@@ -70,7 +70,7 @@ function SensorTrendChart({
 
         try {
           const anomalyResponse = await fetch(
-            '/api/v1/anomalies/history?limit=50',
+            `${API_BASE_URL}/api/v1/anomalies/history?limit=50`,
             { signal: controller.signal },
           )
 
