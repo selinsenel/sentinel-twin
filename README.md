@@ -43,6 +43,43 @@ Additional technologies:
 - Recharts
 - Docker
 
+### System Architecture Diagram
+
+```mermaid
+flowchart TB
+    subgraph Frontend["Frontend — Render"]
+        UI["React + TypeScript Dashboard"]
+        VIZ["3D Visualization"]
+        CHARTS["Sensor Trend Charts"]
+    end
+
+    subgraph Backend["Backend — Render"]
+        API["FastAPI REST API"]
+        AI["Anomaly Detection<br/>Isolation Forest"]
+        HEALTH["Component Health Scoring"]
+    end
+
+    subgraph Database["Database — Neon PostgreSQL"]
+        ASSETS["Assets & Components"]
+        SENSORS["Sensor Readings"]
+        ANOMALIES["Anomaly Results"]
+        ALARMS["Alarm Status"]
+    end
+
+    UI --> VIZ
+    UI --> CHARTS
+    UI <-->|"REST API / JSON"| API
+
+    API --> AI
+    API --> HEALTH
+
+    API <-->|"SQL Queries"| ASSETS
+    API <-->|"SQL Queries"| SENSORS
+    API <-->|"SQL Queries"| ANOMALIES
+    API <-->|"SQL Queries"| ALARMS
+```
+
+
 ## Key Features
 
 ### 1. Digital Twin Visualization
