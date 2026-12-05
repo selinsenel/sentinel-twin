@@ -64,3 +64,12 @@ CREATE TABLE IF NOT EXISTS anomaly_results (
 
 CREATE INDEX IF NOT EXISTS idx_anomaly_results_component_time
     ON anomaly_results(component_id, detected_at DESC);
+CREATE TABLE IF NOT EXISTS alarm_status (
+    alarm_id BIGSERIAL PRIMARY KEY,
+    anomaly_id BIGINT NOT NULL UNIQUE
+        REFERENCES anomaly_results(anomaly_id),
+    status TEXT NOT NULL DEFAULT 'New',
+    acknowledged_at TIMESTAMPTZ,
+    resolved_at TIMESTAMPTZ,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
