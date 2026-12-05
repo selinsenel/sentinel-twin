@@ -25,6 +25,36 @@ The prototype includes:
 
 All measurements and equipment data are synthetically generated for demonstration and research purposes. They do not represent real equipment measurements or validated operational performance.
 
+## Screenshots
+
+### 1. Digital Twin – 3D Asset Visualization
+
+![SENTINEL TWIN 3D Asset](docs/screenshots/01-dashboard-3d-asset.png)
+
+### 2. Component Health Status
+
+![Component Health Status](docs/screenshots/02-component-health-status.png)
+
+### 3. Sensor Trend Monitoring
+
+![Sensor Trend Monitoring](docs/screenshots/03-sensor-trends-overview.png)
+
+![Sensor Trend Details](docs/screenshots/04-sensor-trends-details.png)
+
+### 4. Alarm Overview
+
+![Alarm Overview](docs/screenshots/05-alarm-overview.png)
+
+### 5. Latest Critical Alert
+
+![Latest Critical Alert](docs/screenshots/06-latest-critical-alert.png)
+
+### 6. Anomaly Event History
+
+![Anomaly Event History](docs/screenshots/07-anomaly-event-history.png)
+
+
+
 ## System Architecture
 
 The project consists of three main layers:
