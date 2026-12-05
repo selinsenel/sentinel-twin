@@ -1,20 +1,20 @@
-
 """SENTINEL TWIN - Anomaly Detection Engine."""
 
 import os
 
 import pandas as pd
 import psycopg
+from dotenv import load_dotenv
 from sklearn.ensemble import IsolationForest
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+load_dotenv()
 
 DATABASE_URL = os.getenv(
     "PG_DSN",
     "postgresql://sentinel:change_me_locally@127.0.0.1:5434/sentinel_twin",
 )
-
 
 
 def load_sensor_data():
