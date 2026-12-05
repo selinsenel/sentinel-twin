@@ -75,39 +75,84 @@ Additional technologies:
 
 ### System Architecture Diagram
 
-```mermaid
-flowchart TB
-    subgraph Frontend["Frontend — Render"]
-        UI["React + TypeScript Dashboard"]
-        VIZ["3D Visualization"]
-        CHARTS["Sensor Trend Charts"]
-    end
+erDiagram
+    ASSETS ||--o{ COMPONENTS : contains
+    COMPONENTS ||--o{ SENSOR_READINGS : generates
+    COMPONENTS ||--o{ TEST_RUNS : undergoes
+    COMPONENTS ||--o{ MAINTENANCE_RECORDS : receives
+    COMPONENTS ||--o{ ANOMALY_RESULTS : produces
+    ANOMALY_RESULTS ||--o| ALARM_STATUS : has
 
-    subgraph Backend["Backend — Render"]
-        API["FastAPI REST API"]
-        AI["Anomaly Detection<br/>Isolation Forest"]
-        HEALTH["Component Health Scoring"]
-    end
+    ASSETS {
+        text asset_id PK
+        text asset_name
+        text asset_type
+        text description
+        text lifecycle_status
+        timestamptz created_at
+    }
 
-    subgraph Database["Database — Neon PostgreSQL"]
-        ASSETS["Assets & Components"]
-        SENSORS["Sensor Readings"]
-        ANOMALIES["Anomaly Results"]
-        ALARMS["Alarm Status"]
-    end
+    COMPONENTS {
+        text component_id PK
+        text asset_id FK
+        text component_name
+        text component_type
+        text lifecycle_status
+        timestamptz installed_at
+        timestamptz created_at
+    }
 
-    UI --> VIZ
-    UI --> CHARTS
-    UI <-->|"REST API / JSON"| API
+    SENSOR_READINGS {
+        bigint reading_id PK
+        text component_id FK
+        text sensor_type
+        double measured_value
+        text unit
+        text quality_flag
+        timestamptz recorded_at
+        text source_label
+    }
 
-    API --> AI
-    API --> HEALTH
+    TEST_RUNS {
+        text test_id PK
+        text component_id FK
+        text test_type
+        text test_status
+        text summary
+        timestamptz executed_at
+        text source_label
+    }
 
-    API <-->|"SQL Queries"| ASSETS
-    API <-->|"SQL Queries"| SENSORS
-    API <-->|"SQL Queries"| ANOMALIES
-    API <-->|"SQL Queries"| ALARMS
-```
+    MAINTENANCE_RECORDS {
+        text maintenance_id PK
+        text component_id FK
+        text maintenance_type
+        text maintenance_status
+        text notes
+        timestamptz performed_at
+        text source_label
+    }
+
+    ANOMALY_RESULTS {
+        bigint anomaly_id PK
+        text component_id FK
+        text sensor_type
+        double measured_value
+        double anomaly_score
+        boolean is_anomaly
+        timestamptz detected_at
+        text model_name
+        timestamptz created_at
+    }
+
+    ALARM_STATUS {
+        bigint alarm_id PK
+        bigint anomaly_id FK, UK
+        text status
+        timestamptz acknowledged_at
+        timestamptz resolved_at
+        timestamptz updated_at
+    }
 
 
 ## Key Features
