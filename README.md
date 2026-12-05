@@ -75,6 +75,9 @@ Additional technologies:
 
 ### System Architecture Diagram
 
+## Database ER Diagram
+
+```mermaid
 erDiagram
     ASSETS ||--o{ COMPONENTS : contains
     COMPONENTS ||--o{ SENSOR_READINGS : generates
@@ -147,14 +150,13 @@ erDiagram
 
     ALARM_STATUS {
         bigint alarm_id PK
-        bigint anomaly_id FK, UK
+        bigint anomaly_id FK
         text status
         timestamptz acknowledged_at
         timestamptz resolved_at
         timestamptz updated_at
     }
-
-
+```
 ## Key Features
 
 ### 1. Digital Twin Visualization
