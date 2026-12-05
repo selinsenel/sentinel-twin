@@ -64,6 +64,8 @@ CREATE TABLE IF NOT EXISTS anomaly_results (
 
 CREATE INDEX IF NOT EXISTS idx_anomaly_results_component_time
     ON anomaly_results(component_id, detected_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_anomaly_results_unique_reading
+    ON anomaly_results(component_id, sensor_type, detected_at);
 CREATE TABLE IF NOT EXISTS alarm_status (
     alarm_id BIGSERIAL PRIMARY KEY,
     anomaly_id BIGINT NOT NULL UNIQUE
